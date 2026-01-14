@@ -82,7 +82,6 @@ const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
     ref
   ) => {
     const [imageError, setImageError] = useState(false);
-    const [imageLoading, setImageLoading] = useState(!!src);
 
     // Size classes
     const sizeClasses = {
@@ -190,10 +189,8 @@ const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
             src={src}
             alt={alt || name || ''}
             className="w-full h-full object-cover"
-            onLoad={() => setImageLoading(false)}
             onError={() => {
               setImageError(true);
-              setImageLoading(false);
             }}
             loading="lazy"
           />

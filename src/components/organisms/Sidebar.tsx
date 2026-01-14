@@ -111,7 +111,6 @@ const Sidebar = React.forwardRef<HTMLDivElement, SidebarProps>(
       user,
       activePath,
       onNavigate,
-      onLogout,
       onUpgrade,
       onLogin,
       plan,
