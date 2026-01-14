@@ -37,11 +37,31 @@ function App() {
     return stored ? JSON.parse(stored).user : undefined;
   });
 
-  // Initialize current route from localStorage or default to "/"
+  // Initialize current route from browser URL or localStorage or default to "/"
   const [currentPath, setCurrentPath] = useState<string>(() => {
+    // First, try to get from browser URL
+    if (typeof window !== "undefined") {
+      const path = window.location.pathname;
+      if (path !== "/" && path !== "") {
+        return path;
+      }
+    }
+    // Fallback to localStorage
     const stored = localStorage.getItem(ROUTE_STORAGE_KEY);
     return stored || "/";
   });
+
+  // Sync with browser URL on mount and handle browser navigation
+  useEffect(() => {
+    // Handle browser back/forward buttons
+    const handlePopState = () => {
+      const path = window.location.pathname;
+      setCurrentPath(path);
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
 
   // Persist auth state to localStorage whenever it changes
   useEffect(() => {
@@ -54,9 +74,13 @@ function App() {
     );
   }, [isLoggedIn, user]);
 
-  // Persist current route to localStorage
+  // Persist current route to localStorage and update browser URL
   useEffect(() => {
     localStorage.setItem(ROUTE_STORAGE_KEY, currentPath);
+    // Update browser URL without page reload
+    if (window.location.pathname !== currentPath) {
+      window.history.pushState({}, "", currentPath);
+    }
   }, [currentPath]);
 
   /**
