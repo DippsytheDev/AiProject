@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import Dashboard from "./pages/Dashboard";
 import PuzzleGenerator from "./pages/PuzzleGenerator";
+import CreateStory from "./pages/CreateStory";
 
 /**
  * GrifosAI App Component
@@ -124,6 +125,8 @@ function App() {
   switch (currentPath) {
     case "/puzzle":
       return <PuzzleGenerator {...commonProps} />;
+    case "/story":
+      return <CreateStory {...commonProps} />;
     case "/":
     default:
       return <Dashboard {...commonProps} />;
