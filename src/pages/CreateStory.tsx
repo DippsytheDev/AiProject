@@ -140,8 +140,15 @@ const CreateStory: React.FC<CreateStoryProps> = ({
   }, [handleGenerate]);
 
   // Navigation items (matching Dashboard / PuzzleGenerator)
+  const HomeIcon = () => (
+    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+    </svg>
+  );
   const PuzzleIcon = () => (
-    <div className="w-4 h-4 rounded-full bg-primary-gradient-start" />
+    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+    </svg>
   );
   const BookIcon = () => (
     <svg
@@ -205,7 +212,7 @@ const CreateStory: React.FC<CreateStoryProps> = ({
   );
 
   const navItems = [
-    { id: "home", label: "Home", path: "/", icon: <PuzzleIcon /> },
+    { id: "home", label: "Home", path: "/", icon: <HomeIcon /> },
     {
       id: "puzzle",
       label: "Puzzle Generator",
@@ -347,6 +354,55 @@ const CreateStory: React.FC<CreateStoryProps> = ({
     setScenes(clamped);
   };
 
+  // Icon components for Story Input Method and Image Style
+  const PenToolIcon = () => (
+    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+    </svg>
+  );
+
+  const WandIcon = () => (
+    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
+    </svg>
+  );
+
+  const ImageIconStyle = () => (
+    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+    </svg>
+  );
+
+  const PuzzleIconStyle = () => (
+    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+    </svg>
+  );
+
+  const PaletteIcon = () => (
+    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+    </svg>
+  );
+
+  const SparkIcon = () => (
+    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+    </svg>
+  );
+
+  const BookIconStyle = () => (
+    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+    </svg>
+  );
+
+  const VideoIconStyle = () => (
+    <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+    </svg>
+  );
+
   const methodLabel = inputMethod === "write" ? "Manual Input" : "AI Generate";
   const styleLabel =
     imageStyle.charAt(0).toUpperCase() + imageStyle.slice(1).toLowerCase();
@@ -451,7 +507,11 @@ const CreateStory: React.FC<CreateStoryProps> = ({
                         } ${isGenerating ? "opacity-60 cursor-not-allowed" : ""}`}
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-6 h-6 rounded-full bg-primary-gradient-start" />
+                          <div className={`w-6 h-6 flex items-center justify-center ${
+                            inputMethod === "write" ? "text-[#0055FF]" : "text-text-secondary"
+                          }`}>
+                            <PenToolIcon />
+                          </div>
                           <p
                             className={`text-base font-semibold ${
                               inputMethod === "write"
@@ -485,7 +545,11 @@ const CreateStory: React.FC<CreateStoryProps> = ({
                         } ${isGenerating ? "opacity-60 cursor-not-allowed" : ""}`}
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-6 h-6 rounded-full bg-gradient-to-r from-primary-gradient-start to-primary-gradient-end" />
+                          <div className={`w-6 h-6 flex items-center justify-center ${
+                            inputMethod === "ai" ? "text-[#0055FF]" : "text-text-secondary"
+                          }`}>
+                            <WandIcon />
+                          </div>
                           <p
                             className={`text-base font-semibold ${
                               inputMethod === "ai"
@@ -568,11 +632,11 @@ const CreateStory: React.FC<CreateStoryProps> = ({
                     </h2>
                     <div className="flex flex-wrap gap-3">
                       {[
-                        { id: "original", label: "Original" },
-                        { id: "puzzle", label: "Puzzle" },
-                        { id: "artistic", label: "Artistic" },
-                        { id: "realistic", label: "Realistic" },
-                        { id: "cinematic", label: "Cinematic" },
+                        { id: "original", label: "Original", icon: <ImageIconStyle /> },
+                        { id: "puzzle", label: "Puzzle", icon: <PuzzleIconStyle /> },
+                        { id: "artistic", label: "Artistic", icon: <PaletteIcon /> },
+                        { id: "realistic", label: "Realistic", icon: <SparkIcon /> },
+                        { id: "cinematic", label: "Cinematic", icon: <BookIconStyle /> },
                       ].map((style) => {
                         const selected = imageStyle === style.id;
                         return (
@@ -600,6 +664,11 @@ const CreateStory: React.FC<CreateStoryProps> = ({
                                 : ""
                             }`}
                           >
+                            <div className={`w-5 h-5 flex items-center justify-center ${
+                              selected ? "text-[#0055FF]" : "text-text-secondary"
+                            }`}>
+                              {style.icon}
+                            </div>
                             <span
                               className={`text-sm ${
                                 selected
@@ -623,7 +692,9 @@ const CreateStory: React.FC<CreateStoryProps> = ({
                       className="bg-[#FCFCFC] border-[#E6E6E6] flex items-center justify-between"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-primary-gradient-start" />
+                        <div className="w-8 h-8 flex items-center justify-center text-[#0055FF]">
+                          <VideoIconStyle />
+                        </div>
                         <div className="flex flex-col">
                           <p className="text-base font-semibold text-text-heading">
                             Generate Video

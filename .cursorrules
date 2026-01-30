@@ -1,0 +1,54 @@
+# Cursor AI Rules for GrifosAI Project
+
+## MANDATORY: Always Read These Files First
+
+**Before starting ANY task, you MUST read and understand:**
+
+1. **`PROJECT_RULES.md`** - Contains project architecture, tech stack, component structure, design system overview, layout patterns, page structure, and development rules.
+
+2. **`design-systems/token.ts`** - Contains all design tokens (colors, typography, spacing, borders, shadows, breakpoints, z-index, transitions). These MUST be used instead of hardcoded values.
+
+3. **`design-systems/DESIGN PATTERNS.md`** - Contains design patterns, component usage guidelines, and UI/UX patterns to follow.
+
+4. **`design-systems/COMPONENT_INVENTORY.md`** - Contains the list of available components and their usage. Always check this before creating new components - reuse existing components when possible.
+
+## Workflow Rules
+
+1. **Read First, Code Second**: Never start coding without reading the above files. This ensures consistency with the project's architecture and design system.
+
+2. **Use Existing Components**: Before creating new UI components, check `design-systems/COMPONENT_INVENTORY.md` and `src/components/ui/` to see if a component already exists that can be reused or extended.
+
+3. **Follow Design Tokens**: Always use design tokens from `design-systems/token.ts` via Tailwind classes. Never hardcode colors, spacing, or other design values.
+
+4. **Match Existing Patterns**: When implementing new pages or features, study existing pages (e.g., `src/pages/Dashboard.tsx`, `src/pages/PuzzleGenerator.tsx`) to match their structure, layout patterns, and component usage.
+
+5. **Atomic Design**: Follow the Atomic Design methodology:
+   - UI components in `src/components/ui/`
+   - Molecules in `src/components/molecules/`
+   - Organisms in `src/components/organisms/`
+
+6. **TypeScript Best Practices**: Use strict TypeScript, proper type definitions, and follow React 18+ best practices.
+
+7. **Responsive Design**: Always implement mobile-first responsive design using the breakpoints defined in the design tokens.
+
+## When to Re-read
+
+Re-read the design systems and project rules when:
+- Starting a new feature or page
+- Creating new components
+- Making significant refactoring changes
+- Unsure about styling, spacing, or component usage
+- The user explicitly asks you to check the design system
+
+## Example Workflow
+
+```
+User Request → Read PROJECT_RULES.md → Read design-systems/token.ts → 
+Read design-systems/DESIGN PATTERNS.md → Read design-systems/COMPONENT_INVENTORY.md → 
+Check existing similar implementations → Implement following all rules
+```
+
+---
+
+**Remember**: These rules exist to maintain consistency, code quality, and design system adherence. Following them ensures the codebase remains maintainable and aligned with the project's architecture.
+

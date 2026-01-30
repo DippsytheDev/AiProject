@@ -1,4 +1,4 @@
-# GrifosAI Project Rules
+ye# GrifosAI Project Rules
 
 ## Project Overview
 

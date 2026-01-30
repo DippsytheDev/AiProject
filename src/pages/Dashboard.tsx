@@ -48,44 +48,47 @@ export interface DashboardProps {
   currentPath?: string;
 }
 
-// Icon components - Using Figma image URLs for pixel-perfect matching
-// Note: These URLs expire in 7 days. For production, download and host these icons locally.
-const iconUrls = {
-  puzzle:
-    "https://www.figma.com/api/mcp/asset/7faafa2c-c33b-48f1-81ed-2472bc9b582a",
-  book: "https://www.figma.com/api/mcp/asset/5a9db65b-75bd-4fe0-8ddd-e478b099697b",
-  image:
-    "https://www.figma.com/api/mcp/asset/1994bea5-0386-4ca6-86bc-8c7f4aeb0443",
-  chat: "https://www.figma.com/api/mcp/asset/72e6ad4f-d777-4faf-af0a-f7d50d89ee1c",
-  video:
-    "https://www.figma.com/api/mcp/asset/a8b6afe9-71a6-4ff0-81ba-20cda42bf379",
-  microphone:
-    "https://www.figma.com/api/mcp/asset/42b2d721-5dd2-49c5-9f69-9b9423cf7997",
-};
-
-// Version icon URLs for navbar (from Figma)
-const versionIconUrl =
-  "https://www.figma.com/api/mcp/asset/6a1c1ff6-4772-4df1-b551-6d69c507f894";
-const versionDropdownIconUrl =
-  "https://www.figma.com/api/mcp/asset/4707ab0f-0537-4b75-a8c1-a5fd325d5eed";
+// Icon components - SVG icons for sidebar navigation (w-4 h-4 to match ImageGenerator)
+const HomeIcon = () => (
+  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+  </svg>
+);
 
 const PuzzleIcon = () => (
-  <img src={iconUrls.puzzle} alt="Puzzle" className="w-6 h-6" />
+  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+  </svg>
 );
+
 const BookIcon = () => (
-  <img src={iconUrls.book} alt="Book" className="w-6 h-6" />
+  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+  </svg>
 );
+
 const ImageIcon = () => (
-  <img src={iconUrls.image} alt="Image" className="w-6 h-6" />
+  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+  </svg>
 );
+
 const ChatIcon = () => (
-  <img src={iconUrls.chat} alt="Chat" className="w-6 h-6" />
+  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+  </svg>
 );
+
 const VideoIcon = () => (
-  <img src={iconUrls.video} alt="Video" className="w-6 h-6" />
+  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+  </svg>
 );
+
 const MicrophoneIcon = () => (
-  <img src={iconUrls.microphone} alt="Microphone" className="w-6 h-6" />
+  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+  </svg>
 );
 
 const MenuIcon = () => (
@@ -196,7 +199,7 @@ const Dashboard: React.FC<DashboardProps> = ({
 
   // Navigation items configuration
   const navItems = [
-    { id: "home", label: "Home", path: "/", icon: <PuzzleIcon /> },
+    { id: "home", label: "Home", path: "/", icon: <HomeIcon /> },
     {
       id: "puzzle",
       label: "Puzzle Generator",
@@ -355,8 +358,6 @@ const Dashboard: React.FC<DashboardProps> = ({
       <Navbar
         menuIcon={<MenuIcon />}
         logo={<Logo />}
-        versionIconUrl={versionIconUrl}
-        versionDropdownIconUrl={versionDropdownIconUrl}
         onMenuClick={() => setSidebarOpen(!sidebarOpen)}
         user={
           user

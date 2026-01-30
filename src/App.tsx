@@ -2,6 +2,12 @@ import { useState, useEffect } from "react";
 import Dashboard from "./pages/Dashboard";
 import PuzzleGenerator from "./pages/PuzzleGenerator";
 import CreateStory from "./pages/CreateStory";
+import ImageGenerator from "./pages/ImageGenerator";
+import ImageToPuzzle from "./pages/ImageToPuzzle";
+import VideoGenerator from "./pages/VideoGenerator";
+import TextToSpeech from "./pages/TextToSpeech";
+import Profile from "./pages/Profile";
+import Projects from "./pages/Projects";
 
 /**
  * GrifosAI App Component
@@ -127,6 +133,18 @@ function App() {
       return <PuzzleGenerator {...commonProps} />;
     case "/story":
       return <CreateStory {...commonProps} />;
+    case "/image":
+      return <ImageGenerator {...commonProps} />;
+    case "/image-to-puzzle":
+      return <ImageToPuzzle {...commonProps} />;
+    case "/video":
+      return <VideoGenerator {...commonProps} />;
+    case "/tts":
+      return <TextToSpeech {...commonProps} />;
+    case "/profile":
+      return <Profile {...commonProps} />;
+    case "/projects":
+      return <Projects {...commonProps} />;
     case "/":
     default:
       return <Dashboard {...commonProps} />;

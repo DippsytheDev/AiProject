@@ -123,7 +123,6 @@ const Navbar = React.forwardRef<HTMLDivElement, NavbarProps>(
   (
     {
       menuIcon,
-      logo,
       onMenuClick,
       versionIconUrl,
       versionDropdownIconUrl,
@@ -142,14 +141,7 @@ const Navbar = React.forwardRef<HTMLDivElement, NavbarProps>(
     return (
       <div
         ref={ref}
-        className={`
-          fixed top-0 left-0 right-0 h-14 lg:h-16
-          bg-white
-          border-b-[1.5px] border-[#F2F2F2] lg:border-[#FCFCFC]
-          flex items-center justify-between px-5 lg:px-4 gap-4
-          z-40
-          ${className}
-        `.trim()}
+        className={`fixed top-0 left-0 right-0 h-14 lg:h-16 bg-white border-b-[1.5px] border-[#F2F2F2] lg:border-[#FCFCFC] flex items-center justify-between px-5 lg:px-4 gap-4 z-40 ${className}`.trim()}
       >
         {/* Left Section: Menu Icon / Logo / Version Selector */}
         <div className="flex items-center gap-4">
@@ -162,34 +154,35 @@ const Navbar = React.forwardRef<HTMLDivElement, NavbarProps>(
               {menuIcon}
             </button>
           )}
-          {logo && <div className="hidden lg:block lg:ml-64">{logo}</div>}
-          {/* Grifos v1.0 Version Selector - Exact Figma: positioned after sidebar (256px) + 24px padding = 280px from left */}
-          <button className="hidden lg:flex bg-white border border-[#0055FF] rounded-full px-2 py-1 items-center gap-2 hover:bg-neutral-background-hover transition-colors lg:ml-[280px]">
-            {versionIconUrl ? (
-              <div className="w-4 h-4 flex items-center justify-center">
-                <img src={versionIconUrl} alt="" className="w-4 h-4" />
-              </div>
-            ) : (
-              <div className="w-4 h-4 flex items-center justify-center">
-                <svg className="w-4 h-4 text-text-secondary" fill="none" viewBox="0 0 16 16">
-                  <circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.5" />
-                  <path d="M8 4v4l3 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
-              </div>
-            )}
-            <span className="text-xs text-text-secondary leading-normal">Grifos v1.0</span>
-            {versionDropdownIconUrl ? (
-              <div className="w-3 h-3 flex items-center justify-center">
-                <img src={versionDropdownIconUrl} alt="" className="w-3 h-3 rotate-90" />
-              </div>
-            ) : (
-              <div className="w-3 h-3 flex items-center justify-center">
-                <svg className="w-3 h-3 text-text-secondary rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                </svg>
-              </div>
-            )}
-          </button>
+          <div className="hidden lg:flex items-center gap-1 lg:ml-64">
+            {/* Grifos v1.0 Version Selector */}
+            <button className="bg-white border border-[#0055FF] rounded-full px-2 py-1 items-center gap-2 hover:bg-neutral-background-hover transition-colors flex">
+              {versionIconUrl ? (
+                <div className="w-4 h-4 flex items-center justify-center">
+                  <img src={versionIconUrl} alt="" className="w-4 h-4" />
+                </div>
+              ) : (
+                <div className="w-4 h-4 flex items-center justify-center">
+                  <svg className="w-4 h-4 text-text-secondary" fill="none" viewBox="0 0 16 16">
+                    <circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.5" />
+                    <path d="M8 4v4l3 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                  </svg>
+                </div>
+              )}
+              <span className="text-xs text-text-secondary leading-normal">Grifos v1.0</span>
+              {versionDropdownIconUrl ? (
+                <div className="w-3 h-3 flex items-center justify-center">
+                  <img src={versionDropdownIconUrl} alt="" className="w-3 h-3 rotate-90" />
+                </div>
+              ) : (
+                <div className="w-3 h-3 flex items-center justify-center">
+                  <svg className="w-3 h-3 text-text-secondary rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                  </svg>
+                </div>
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Center Section: Search Bar (only if logged in) or Empty */}
