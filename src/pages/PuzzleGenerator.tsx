@@ -1,6 +1,7 @@
 import React, { useState, useCallback, useRef } from "react";
 import { Sidebar, Navbar } from "../components/organisms";
 import { Button, Card, Badge, Input } from "../components/ui";
+import { generateTopic } from "../services/api";
 
 // Local icon imports
 import scienceIcon from "../assets/icons/science.svg";
@@ -218,7 +219,7 @@ const PuzzleGenerator: React.FC<PuzzleGeneratorProps> = ({
     timeoutRefs.current = [];
   }, []);
 
-  const handleGenerate = useCallback(() => {
+  const handleGenerate = useCallback(async () => {
     // Cleanup any existing timeouts
     cleanupTimeouts();
 
@@ -228,13 +229,12 @@ const PuzzleGenerator: React.FC<PuzzleGeneratorProps> = ({
     setGeneratedPuzzle(null);
     setErrorMessage("");
 
-    // Simulate generation progress with error chance (10% for demo)
-    const shouldFail = Math.random() < 0.1; // 10% chance of error
+    // Simulate progress steps for UI feedback
     const progressSteps = [
-      { step: 0, delay: 1000 }, // Generate Topic
-      { step: 1, delay: 2000 }, // Create Image
-      { step: 2, delay: 2000 }, // Building Puzzle
-      { step: 3, delay: 500 }, // Complete
+      { step: 0, delay: 500 }, // Generate Topic
+      { step: 1, delay: 1000 }, // Create Image
+      { step: 2, delay: 1000 }, // Building Puzzle
+      { step: 3, delay: 200 }, // Complete
     ];
 
     let currentStep = 0;
@@ -242,51 +242,156 @@ const PuzzleGenerator: React.FC<PuzzleGeneratorProps> = ({
       if (currentStep < progressSteps.length) {
         const { step, delay } = progressSteps[currentStep];
         const timeout = setTimeout(() => {
-          // Simulate error at step 2 (Building Puzzle) if shouldFail
-          if (shouldFail && step === 2) {
-            setGenerationStatus("error");
-            setErrorMessage(
-              "Hugging face encountered an error in the process."
-            );
-            setGeneratedPuzzle({
-              topic: "Robotics and Humanoid Experimentation",
-              hint: "",
-              images: [],
-            });
-            cleanupTimeouts();
-            return;
-          }
-
           setGenerationProgress(step);
           currentStep++;
-
           if (currentStep < progressSteps.length) {
             runProgress();
-          } else {
-            // Generation complete
-            setGenerationStatus("success");
-            setGeneratedPuzzle({
-              topic: "Robotics and Humanoid Experimentation",
-              hint: "Futuristic Tech-Related Field",
-              images: [
-                "https://www.figma.com/api/mcp/asset/ba4f879b-e4da-43f4-85a9-8b27848ab9e1",
-                "https://www.figma.com/api/mcp/asset/749289c2-d972-4b08-b725-3199220f0195",
-                "https://www.figma.com/api/mcp/asset/18e1c782-1edd-4d39-bfaf-a6381bea5513",
-                "https://www.figma.com/api/mcp/asset/f0ccceda-9df5-4afd-9a4f-0eeee8d540ba",
-              ],
-            });
           }
         }, delay);
         timeoutRefs.current.push(timeout);
       }
     };
 
+    // Start progress animation
     runProgress();
-  }, [cleanupTimeouts]);
+
+    try {
+      // Prepare API request
+      const request = {
+        category: selectedCategory,
+        theme: selectedTheme,
+        difficulty: selectedDifficulty,
+        exclude_topics: excludedTopics.length > 0 ? excludedTopics : undefined,
+        custom_prompt: customPrompt.trim() || undefined,
+        generate_image: true,
+      };
+
+      // Call the API
+      const response = await generateTopic(request);
+
+      // Update progress to complete
+      setGenerationProgress(3);
+
+      // Set the generated puzzle
+      // Use images from API response if available, otherwise use placeholders
+      setGeneratedPuzzle({
+        topic: response.topic,
+        hint: response.hint,
+        images:
+          response.images && response.images.length > 0
+            ? response.images
+            : [
+                imagePlaceholderIcon,
+                imagePlaceholderIcon,
+                imagePlaceholderIcon,
+                imagePlaceholderIcon,
+              ],
+      });
+
+      setGenerationStatus("success");
+    } catch (error) {
+      // Stop progress animation
+      cleanupTimeouts();
+
+      // Handle error
+      setGenerationStatus("error");
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "An error occurred while generating the puzzle. Please try again."
+      );
+
+      // Optionally set partial puzzle data if available
+      setGeneratedPuzzle(null);
+    }
+  }, [
+    cleanupTimeouts,
+    selectedCategory,
+    selectedTheme,
+    selectedDifficulty,
+    excludedTopics,
+    customPrompt,
+  ]);
 
   const handleRegenerate = useCallback(() => {
     handleGenerate();
   }, [handleGenerate]);
+
+  /**
+   * Download a single image
+   */
+  const handleDownloadImage = useCallback(
+    async (imageUrl: string, index: number) => {
+      try {
+        // Check if it's a placeholder icon (local asset)
+        if (imageUrl === imagePlaceholderIcon || !imageUrl.startsWith("http")) {
+          console.warn("Cannot download placeholder image");
+          return;
+        }
+
+        // Import getAccessToken
+        const { getAccessToken } = await import("../services/api");
+        const token = getAccessToken();
+        
+        const headers: HeadersInit = {};
+        if (token) {
+          headers["Authorization"] = `Bearer ${token}`;
+        }
+
+        const response = await fetch(imageUrl, { headers });
+        if (!response.ok) {
+          throw new Error("Failed to fetch image");
+        }
+
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        const topicName = generatedPuzzle?.topic
+          ? generatedPuzzle.topic.replace(/\s+/g, "-").toLowerCase()
+          : "puzzle";
+        link.download = `puzzle-image-${index + 1}-${topicName}.png`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(url);
+      } catch (error) {
+        console.error("Error downloading image:", error);
+        // Fallback: try direct download link
+        try {
+          const link = document.createElement("a");
+          link.href = imageUrl;
+          link.download = `puzzle-image-${index + 1}.png`;
+          link.target = "_blank";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        } catch (fallbackError) {
+          console.error("Fallback download also failed:", fallbackError);
+        }
+      }
+    },
+    [generatedPuzzle, imagePlaceholderIcon]
+  );
+
+  /**
+   * Download all images as a zip or individually
+   */
+  const handleDownloadAll = useCallback(async () => {
+    if (!generatedPuzzle || !generatedPuzzle.images) {
+      return;
+    }
+
+    // Download each image individually
+    for (let i = 0; i < generatedPuzzle.images.length; i++) {
+      const imageUrl = generatedPuzzle.images[i];
+      // Add small delay between downloads to avoid browser blocking
+      if (i > 0) {
+        await new Promise((resolve) => setTimeout(resolve, 300));
+      }
+      await handleDownloadImage(imageUrl, i);
+    }
+  }, [generatedPuzzle, handleDownloadImage]);
 
   // Cleanup on unmount
   React.useEffect(() => {
@@ -1048,13 +1153,34 @@ const PuzzleGenerator: React.FC<PuzzleGeneratorProps> = ({
                         {generatedPuzzle.images.map((image, index) => (
                           <div
                             key={index}
-                            className="w-[160px] h-[160px] relative rounded overflow-hidden"
+                            className="w-[160px] h-[160px] relative rounded overflow-hidden group"
                           >
                             <img
                               src={image}
                               alt={`Puzzle piece ${index + 1}`}
                               className="w-full h-full object-cover"
+                              onError={(e) => {
+                                // Fallback to placeholder if image fails to load
+                                const target = e.target as HTMLImageElement;
+                                target.src = imagePlaceholderIcon;
+                              }}
                             />
+                            {/* Download button overlay */}
+                            {image !== imagePlaceholderIcon &&
+                              image.startsWith("http") && (
+                                <button
+                                  onClick={() => handleDownloadImage(image, index)}
+                                  className="absolute top-2 right-2 w-8 h-8 bg-black bg-opacity-60 hover:bg-opacity-70 active:bg-opacity-80 rounded-full flex items-center justify-center opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity touch-manipulation"
+                                  aria-label={`Download puzzle image ${index + 1}`}
+                                  title="Download image"
+                                >
+                                  <img
+                                    src={downloadIcon}
+                                    alt="Download"
+                                    className="w-4 h-4 filter invert"
+                                  />
+                                </button>
+                              )}
                           </div>
                         ))}
                         {/* Hint Badge */}
@@ -1112,10 +1238,7 @@ const PuzzleGenerator: React.FC<PuzzleGeneratorProps> = ({
                     <Button
                       variant="primary"
                       fullWidth
-                      onClick={() => {
-                        // TODO: Implement download
-                        console.log("Download puzzle");
-                      }}
+                      onClick={handleDownloadAll}
                       className="max-w-[328px]"
                     >
                       <img
@@ -1123,7 +1246,7 @@ const PuzzleGenerator: React.FC<PuzzleGeneratorProps> = ({
                         alt="Download"
                         className="w-5 h-5 mr-2"
                       />
-                      Download
+                      Download All
                     </Button>
                   ) : (
                     <Button
@@ -1339,13 +1462,34 @@ const PuzzleGenerator: React.FC<PuzzleGeneratorProps> = ({
                         {generatedPuzzle.images.map((image, index) => (
                           <div
                             key={index}
-                            className="w-[160px] h-[160px] relative rounded overflow-hidden"
+                            className="w-[160px] h-[160px] relative rounded overflow-hidden group"
                           >
                             <img
                               src={image}
                               alt={`Puzzle piece ${index + 1}`}
                               className="w-full h-full object-cover"
+                              onError={(e) => {
+                                // Fallback to placeholder if image fails to load
+                                const target = e.target as HTMLImageElement;
+                                target.src = imagePlaceholderIcon;
+                              }}
                             />
+                            {/* Download button overlay */}
+                            {image !== imagePlaceholderIcon &&
+                              image.startsWith("http") && (
+                                <button
+                                  onClick={() => handleDownloadImage(image, index)}
+                                  className="absolute top-2 right-2 w-8 h-8 bg-black bg-opacity-60 hover:bg-opacity-70 active:bg-opacity-80 rounded-full flex items-center justify-center opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity touch-manipulation"
+                                  aria-label={`Download puzzle image ${index + 1}`}
+                                  title="Download image"
+                                >
+                                  <img
+                                    src={downloadIcon}
+                                    alt="Download"
+                                    className="w-4 h-4 filter invert"
+                                  />
+                                </button>
+                              )}
                           </div>
                         ))}
                         {/* Hint Badge */}

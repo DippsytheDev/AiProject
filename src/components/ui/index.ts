@@ -36,3 +36,6 @@ export type { ProgressBarProps } from "./ProgressBar";
 
 export { default as StatCard } from "./StatCard";
 export type { StatCardProps } from "./StatCard";
+
+export { default as LoginModal } from "./LoginModal";
+export type { LoginModalProps } from "./LoginModal";

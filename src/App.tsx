@@ -2,12 +2,18 @@ import { useState, useEffect } from "react";
 import Dashboard from "./pages/Dashboard";
 import PuzzleGenerator from "./pages/PuzzleGenerator";
 import CreateStory from "./pages/CreateStory";
+import { LoginModal } from "./components/ui";
+import {
+  getAccessToken,
+  getUserData,
+  logout as apiLogout,
+} from "./services/api";
 
 /**
  * GrifosAI App Component
  *
- * Main application component with mock authentication.
- * Login state persists in localStorage for development.
+ * Main application component with JWT authentication.
+ * Login state persists in localStorage.
  */
 
 interface User {
@@ -16,27 +22,28 @@ interface User {
   plan?: string;
 }
 
-// Mock user data - can be customized for testing
-const MOCK_USER: User = {
-  name: "John Doe",
-  avatar: undefined, // You can add a URL here for testing: "https://i.pravatar.cc/150?img=1"
-  plan: "Grifos-Lite",
-};
-
-const AUTH_STORAGE_KEY = "grifosai_mock_auth";
 const ROUTE_STORAGE_KEY = "grifosai_current_route";
 
 function App() {
-  // Initialize state from localStorage if available
+  // Initialize state from stored token and user data
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(() => {
-    const stored = localStorage.getItem(AUTH_STORAGE_KEY);
-    return stored ? JSON.parse(stored).isLoggedIn : false;
+    const token = getAccessToken();
+    const userData = getUserData();
+    return !!(token && userData);
   });
 
   const [user, setUser] = useState<User | undefined>(() => {
-    const stored = localStorage.getItem(AUTH_STORAGE_KEY);
-    return stored ? JSON.parse(stored).user : undefined;
+    const userData = getUserData();
+    if (userData) {
+      return {
+        name: userData.username,
+        plan: userData.tier,
+      };
+    }
+    return undefined;
   });
+
+  const [showLoginModal, setShowLoginModal] = useState(false);
 
   // Initialize current route from browser URL or localStorage or default to "/"
   const [currentPath, setCurrentPath] = useState<string>(() => {
@@ -64,16 +71,18 @@ function App() {
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
-  // Persist auth state to localStorage whenever it changes
+  // Update user state when auth state changes
   useEffect(() => {
-    localStorage.setItem(
-      AUTH_STORAGE_KEY,
-      JSON.stringify({
-        isLoggedIn,
-        user,
-      })
-    );
-  }, [isLoggedIn, user]);
+    const userData = getUserData();
+    if (userData && isLoggedIn) {
+      setUser({
+        name: userData.username,
+        plan: userData.tier,
+      });
+    } else if (!isLoggedIn) {
+      setUser(undefined);
+    }
+  }, [isLoggedIn]);
 
   // Persist current route to localStorage and update browser URL
   useEffect(() => {
@@ -85,22 +94,43 @@ function App() {
   }, [currentPath]);
 
   /**
-   * Mock login handler
-   * Sets the user as logged in with mock user data
+   * Login handler - opens login modal
    */
   const handleLogin = () => {
-    setIsLoggedIn(true);
-    setUser(MOCK_USER);
+    setShowLoginModal(true);
   };
 
   /**
-   * Mock logout handler
-   * Clears the user and sets logged in state to false
+   * Handle successful login
+   */
+  const handleLoginSuccess = (email: string, username: string) => {
+    const userData = getUserData();
+    if (userData) {
+      setIsLoggedIn(true);
+      setUser({
+        name: userData.username,
+        plan: userData.tier,
+      });
+    }
+    setShowLoginModal(false);
+  };
+
+  /**
+   * Handle login error
+   */
+  const handleLoginError = (error: string) => {
+    // Error is already displayed in the modal
+    console.error("Login error:", error);
+  };
+
+  /**
+   * Logout handler
+   * Clears token and user data
    */
   const handleLogout = () => {
+    apiLogout();
     setIsLoggedIn(false);
     setUser(undefined);
-    localStorage.removeItem(AUTH_STORAGE_KEY);
   };
 
   /**
@@ -122,15 +152,29 @@ function App() {
   };
 
   // Render the appropriate page based on current path
-  switch (currentPath) {
-    case "/puzzle":
-      return <PuzzleGenerator {...commonProps} />;
-    case "/story":
-      return <CreateStory {...commonProps} />;
-    case "/":
-    default:
-      return <Dashboard {...commonProps} />;
-  }
+  return (
+    <>
+      {showLoginModal && (
+        <LoginModal
+          isOpen={showLoginModal}
+          onClose={() => setShowLoginModal(false)}
+          onLoginSuccess={handleLoginSuccess}
+          onLoginError={handleLoginError}
+        />
+      )}
+      {(() => {
+        switch (currentPath) {
+          case "/puzzle":
+            return <PuzzleGenerator {...commonProps} />;
+          case "/story":
+            return <CreateStory {...commonProps} />;
+          case "/":
+          default:
+            return <Dashboard {...commonProps} />;
+        }
+      })()}
+    </>
+  );
 }
 
 export default App;
